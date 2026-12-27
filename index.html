@@ -805,8 +805,15 @@
       margin: 6px 0;
     }
 
-    /* Doctor-Ready Report */
+    /* Doctor-Ready Report (Proportional Image-Like Scaling on Mobile) */
+    .report-scale-outer {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
     .report-card {
+      width: 700px;
+      transform-origin: top left;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -1255,9 +1262,7 @@
       .pm-mobile-hint { display: block; }
       .feature-list--grid,
       .impact-grid,
-      .part-quick-list,
-      .mini-charts { grid-template-columns: 1fr; }
-      .patient-strip { grid-template-columns: repeat(2, 1fr); }
+      .part-quick-list { grid-template-columns: 1fr; }
       .callout-pill { font-size: 9.5px; padding: 2px 6px; }
       .qa-panel { padding: 0 16px 16px 16px; }
       .pct-col { display: none; }
@@ -1471,7 +1476,8 @@
             </div>
           </div>
 
-          <!-- Right: Doctor-Ready 1-Page Report -->
+          <!-- Right: Doctor-Ready 1-Page Report (Scales proportionally like an image on mobile) -->
+          <div id="report-scale-outer" class="report-scale-outer">
           <div id="doctor-report-card" class="report-card">
             <div class="report-head">
               <div>
@@ -1573,6 +1579,7 @@
             <div class="disclaimer">
               <strong>Medical Disclaimer:</strong> ข้อมูลจากการตรวจวัดไร้สัมผัส (PVDF BCG + FlexiForce + Bedside Snore Freq) เพื่อใช้เป็นเครื่องมือคัดกรองและติดตามแนวโน้มเบื้องต้นเท่านั้น ไม่ใช่การวินิจฉัยทางการแพทย์ แนะนำพิจารณาส่งตรวจยืนยันด้วย PSG / Home Sleep Test ตามดุลยพินิจแพทย์
             </div>
+          </div>
           </div>
         </div>
       </div>
