@@ -34,6 +34,7 @@
   setText('prob-title', D.problems.title);
   setText('prob-intro', D.problems.intro);
   setText('limit-title', D.problems.limitationsTitle);
+  setText('limit-desc', D.problems.desc || '');
 
   const probStatsEl = document.getElementById('problem-stats');
   if (probStatsEl) {
