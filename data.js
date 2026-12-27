@@ -19,9 +19,9 @@ window.NIDRAGUARD_DATA = {
       'Contactless & ปลอดภัย IEC 60601-1',
     ],
     team: {
-      teamName: '[ระบุชื่อทีม]',
-      members: '[ระบุรายชื่อสมาชิกทีม]',
-      institution: '[ระบุชื่อมหาวิทยาลัย / สถาบัน]',
+      teamName: 'For Nidra',
+      members: 'Miss Pattinee Suphabancherd',
+      institution: 'Chulalongkorn University',
       competitionNote: 'เอกสารประกอบการนำเสนอผลงานนวัตกรรมเพื่อสังคมผู้สูงอายุ',
     },
   },
