@@ -387,6 +387,12 @@
       gap: 14px;
       margin-top: 18px;
     }
+    .feature-list--grid {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
     .feature-item {
       display: flex;
       gap: 12px;
@@ -1247,6 +1253,7 @@
       .section { padding: 52px 0; }
       .solution-block { padding: 18px; }
       .pm-mobile-hint { display: block; }
+      .feature-list--grid,
       .impact-grid,
       .part-quick-list,
       .mini-charts { grid-template-columns: 1fr; }
@@ -1331,31 +1338,15 @@
         </p>
       </div>
 
-      <!-- 2.1 Assembled Core -->
-      <div class="solution-block">
-        <div id="asm-tag" class="section-tag"></div>
-        <h3 id="asm-title" class="section-title" style="font-size:1.38rem"></h3>
-        <p id="asm-desc" class="section-intro" style="margin-bottom:20px"></p>
-
-        <div class="asm-grid">
-          <div class="asm-img-wrap">
-            <img src="./assets/core-assembled.jpg" alt="NidraGuard ประกอบสำเร็จ ถุงลม 6 โซนและแผ่นเซนเซอร์" />
-          </div>
-          <div id="asm-highlights" class="feature-list"></div>
-        </div>
-      </div>
-
-      <!-- 2.2 Interactive Exploded View -->
+      <!-- 2.1 Interactive Exploded View & System Highlights (Merged 2.1 + 2.2) -->
       <div id="exploded-section" class="solution-block">
         <div class="block-top-bar">
           <div>
-            <div class="section-tag">2.2 · INTERACTIVE EXPLODED VIEW</div>
-            <h3 class="section-title" style="font-size:1.38rem;margin-bottom:4px">
+            <div class="section-tag">2.1 · INTERACTIVE EXPLODED VIEW &amp; SYSTEM HIGHLIGHTS</div>
+            <h3 class="section-title" style="font-size:1.38rem;margin-bottom:6px">
               โครงสร้างแยกส่วน 7 ชิ้นส่วน (คลิกที่หมายเลขเพื่อดูสเปก)
             </h3>
-            <p class="section-intro" style="font-size:0.88rem">
-              แตะจุดหมายเลขบนภาพ หรือเลือกจากปุ่มรายการด้านขวาเพื่อดูรายละเอียดหน้าที่ สเปกเกรดการแพทย์ และประโยชน์ต่อผู้สูงอายุ
-            </p>
+            <p id="asm-desc" class="section-intro" style="font-size:0.88rem;max-width:780px"></p>
           </div>
           <button type="button" id="toggle-callouts-btn" class="btn btn--outline" style="padding:8px 14px;font-size:0.82rem">
             ซ่อนเส้นชี้ทั้งหมด
@@ -1374,13 +1365,15 @@
             <div id="part-quick-list" class="part-quick-list"></div>
           </div>
         </div>
+
+        <div id="asm-highlights" class="feature-list feature-list--grid"></div>
       </div>
 
-      <!-- 2.3 LINE OA + Doctor-Ready Report Side-by-Side -->
+      <!-- 2.2 LINE OA + Doctor-Ready Report Side-by-Side -->
       <div id="software-section" class="solution-block">
         <div class="block-top-bar">
           <div>
-            <div class="section-tag">2.3 · LINE OA + LIFF &amp; DOCTOR-READY 1-PAGE REPORT</div>
+            <div class="section-tag">2.2 · LINE OA + LIFF &amp; DOCTOR-READY 1-PAGE REPORT</div>
             <h3 class="section-title" style="font-size:1.38rem;margin-bottom:4px">
               ตัวอย่างหน้าจอ LINE OA (ลูกหลาน) คู่กับใบรายงานแพทย์ 1 หน้า
             </h3>
