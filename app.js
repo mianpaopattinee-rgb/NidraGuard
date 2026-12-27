@@ -63,10 +63,10 @@
     const pm = D.problems.positioningMap;
     limitGrid.innerHTML = `
       <div class="pm-wrapper">
-        <div class="pm-mobile-hint">↔ เลื่อนซ้าย-ขวาเพื่อดูกราฟแกน X-Y เต็มขนาดบนมือถือ</div>
+        <div class="pm-mobile-hint">↔ แตะแล้วเลื่อนซ้าย-ขวาเพื่อดูกราฟแกน X-Y เต็มขนาด</div>
         <div class="pm-scroll">
           <div class="pm-canvas">
-            <svg viewBox="0 0 1040 640" style="width:100%;height:auto;display:block;user-select:none" font-family="'IBM Plex Sans Thai', 'Inter', sans-serif">
+            <svg viewBox="0 0 1040 640" font-family="'IBM Plex Sans Thai', 'Inter', sans-serif">
               <defs>
                 <linearGradient id="heroQuad" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#EFF6FF"/>
