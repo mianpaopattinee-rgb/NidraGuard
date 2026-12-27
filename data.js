@@ -62,6 +62,7 @@ window.NIDRAGUARD_DATA = {
       },
     ],
     limitationsTitle: 'Competitive Positioning Map',
+    desc: 'คัดกรองโรค + ปรับสรีระแก้ปัญหาจริง + ใช้งานง่ายกับผู้สูงอายุไทย & ราคาจับต้องได้',
     positioningMap: {
       yTop: 'ใช้งานง่ายกับผู้สูงอายุไทย & ราคาจับต้องได้ (App-Free / วางทับฟูกเดิม)',
       yBottom: 'ราคาสูง / ไม่เหมาะกับบริบทห้องนอนไทย',
