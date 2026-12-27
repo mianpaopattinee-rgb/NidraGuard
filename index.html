@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NidraGuard — ท็อปเปอร์ปรับสรีระ เฝ้าระวังยามนิทรา</title>
+  <meta name="description" content="NidraGuard Modular Retrofit Smart Sleep Topper ท็อปเปอร์ปรับสรีระและคัดกรองโรคจากการนอนสำหรับผู้สูงอายุ" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-tint: #eff6ff;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --sky: #0ea5e9;
+      --green: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --radius: 18px;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- Navbar ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: var(--bg-tint);
+      color: var(--blue);
+    }
+    .nav-toggle {
+      display: none;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 56px 0 48px;
+      background: radial-gradient(circle at 80% 10%, #eff6ff 0%, #ffffff 55%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--bg-tint);
+      border: 1px solid #bfdbfe;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .hero-title {
+      margin: 14px 0 4px;
+      font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .hero-thai {
+      margin: 0 0 10px;
+      font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .hero-sub {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .hero-desc {
+      margin: 0 0 22px;
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sky);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn--primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.45);
+    }
+    .btn--primary:hover { background: var(--blue-dark); }
+    .btn--outline {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn--outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    .hero-visual {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .hero-visual img {
+      border-radius: 16px;
+      width: 100%;
+    }
+    .visual-caption {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* ---------- Sections ---------- */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section--soft { background: var(--bg-soft); }
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+    .section-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .section-intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .sub-heading {
+      margin: 44px 0 16px;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ---------- Problem Big Numbers ---------- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-card--amber { border-top-color: var(--amber); }
+    .stat-card--indigo { border-top-color: #4f46e5; }
+    .stat-number {
+      font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+      font-size: clamp(2.2rem, 3.8vw, 3rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--blue);
+    }
+    .stat-card--amber .stat-number { color: var(--amber); }
+    .stat-card--indigo .stat-number { color: #4f46e5; }
+    .stat-unit {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .stat-label {
+      margin: 14px 0 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .stat-desc {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      flex: 1;
+    }
+    .stat-source {
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    /* ---------- Competitive Positioning Map (True X-Y Chart) ---------- */
+    .pm-wrapper {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .pm-mobile-hint {
+      display: none;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--bg-tint);
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .pm-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pm-canvas {
+      min-width: 740px;
+    }
+
+    /* ---------- Solution 2.1: Assembled ---------- */
+    .solution-block {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .asm-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .asm-img-wrap {
+      background: #fff;
+      border: 1px solid #f1f5f9;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .feature-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .feature-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+    .feature-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--bg-tint);
+      color: var(--blue);
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: grid;
+      place-items: center;
+    }
+    .feature-title {
+      margin: 0 0 3px;
+      font-size: 0.93rem;
+      font-weight: 700;
+    }
+    .feature-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-2);
+    }
+
+    /* ---------- Solution 2.2: Exploded View ---------- */
+    .block-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .exploded-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .exploded-stage {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #f1f5f9;
+      border-radius: 18px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .callout-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .hotspots-layer {
+      position: absolute;
+      inset: 0;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      70% { transform: scale(2); opacity: 0; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 26px;
+      height: 26px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 20;
+    }
+    .hotspot-pin.is-active { z-index: 30; }
+    .hotspot-pulse {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.35);
+      animation: pulse-ring 1.9s ease-out infinite;
+    }
+    .hotspot-num {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: #0ea5e9;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.22);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .hotspot-pin.is-active .hotspot-num,
+    .hotspot-pin:hover .hotspot-num {
+      background: var(--blue);
+      transform: scale(1.12);
+    }
+    .callout-pill {
+      position: absolute;
+      transform: translateY(-50%);
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid #bae6fd;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      z-index: 20;
+      transition: all 0.15s;
+    }
+    .callout-pill--left { transform: translate(-22%, -50%); }
+    .callout-pill--right { transform: translate(-78%, -50%); }
+    .callout-pill.is-active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue-dark);
+      z-index: 35;
+    }
+
+    .part-detail-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .part-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-tint);
+      color: var(--blue);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .part-title {
+      margin: 10px 0 2px;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+    .part-en {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .part-block {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--ink-2);
+    }
+    .part-block-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .part-block p { margin: 0; }
+    .part-block ul { margin: 0; padding-left: 18px; }
+    .part-block li { margin-bottom: 5px; }
+    .part-benefit {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      font-size: 0.84rem;
+      color: #065f46;
+    }
+
+    .part-quick-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .part-list-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .part-list-btn:hover { border-color: var(--blue); }
+    .part-list-btn.is-active {
+      background: var(--bg-tint);
+      border-color: var(--blue);
+      color: var(--blue-dark);
+    }
+    .part-list-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: var(--blue);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .part-list-btn.is-active .part-list-num {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* ---------- Solution 2.3: LINE OA + Doctor-Ready Report Side-by-Side ---------- */
+    .alert-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+    .alert-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .alert-btn.is-active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .software-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .software-pair > * { min-width: 0; }
+    .phone-frame {
+      width: 100%;
+      max-width: min(350px, 100%);
+      margin: 0 auto;
+      background: #0f172a;
+      border-radius: 34px;
+      padding: 11px;
+      box-shadow: 0 18px 40px -15px rgba(15, 23, 42, 0.35);
+    }
+    .phone-screen {
+      background: #8cabd9;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 590px;
+      display: flex;
+      flex-direction: column;
+    }
+    .line-header {
+      background: #243447;
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .line-brand { display: flex; align-items: center; gap: 8px; }
+    .line-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #10b981;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.72rem;
+      display: grid;
+      place-items: center;
+    }
+    .line-name { font-size: 0.8rem; font-weight: 700; }
+    .line-sub { font-size: 0.66rem; color: #cbd5e1; }
+    .line-tab-btns { display: flex; gap: 4px; }
+    .line-tab-btn {
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .line-tab-btn.is-active { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+    .phone-body { padding: 12px; flex: 1; }
+    .phone-time {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .phone-time span {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.24);
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .line-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+    }
+    .line-card-head { padding: 12px 14px; color: #fff; }
+    .line-card-head--green { background: #059669; }
+    .line-card-head--amber { background: #d97706; }
+    .line-card-head--red { background: #e11d48; }
+    .line-card-badge { font-size: 0.68rem; font-weight: 700; opacity: 0.95; }
+    .line-card-title { font-size: 0.9rem; font-weight: 700; margin-top: 2px; }
+    .line-card-body { padding: 12px 14px; }
+    .line-card-note { margin: 0 0 10px; font-size: 0.74rem; color: var(--ink-2); }
+    .line-metrics { border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
+    .line-metric-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 0.72rem;
+      border-bottom: 1px solid #f8fafc;
+    }
+    .line-metric-row span { color: var(--muted); }
+    .line-metric-row strong { color: var(--ink); text-align: right; }
+    .line-card-actions { display: grid; gap: 6px; margin-top: 10px; }
+    .line-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .line-btn--primary { background: var(--blue); color: #fff; }
+    .line-btn--secondary { background: #f1f5f9; color: var(--ink-2); }
+
+    .liff-view { background: #f8fafc; padding: 12px; flex: 1; }
+    .liff-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .liff-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .liff-kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+    .liff-kpi small { font-size: 0.66rem; color: var(--muted); display: block; }
+    .liff-kpi strong { font-size: 0.96rem; color: var(--ink); display: block; margin: 2px 0; }
+    .liff-kpi span { font-size: 0.65rem; font-weight: 600; color: var(--green); }
+    .liff-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.72rem;
+      color: var(--ink-2);
+      margin-bottom: 8px;
+    }
+    .bar-split {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 6px 0;
+    }
+
+    /* Doctor-Ready Report */
+    .report-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    .report-highlight {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+    }
+    .report-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--blue);
+      margin-bottom: 14px;
+    }
+    .report-pill {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .report-title { margin: 5px 0 2px; font-size: 1.15rem; font-weight: 700; }
+    .report-meta { margin: 0; font-size: 0.76rem; color: var(--muted); }
+    .qr-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.68rem;
+      color: var(--ink-2);
+    }
+    .patient-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      margin-bottom: 14px;
+    }
+    .patient-strip small { display: block; font-size: 0.66rem; color: var(--muted); }
+    .flag-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      color: #78350f;
+      margin-bottom: 14px;
+    }
+    .flag-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .flag-box li { margin-bottom: 4px; }
+
+    .table-wrap { overflow-x: auto; margin-bottom: 14px; }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      color: var(--ink-2);
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--ink);
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tag--green { background: #d1fae5; color: #065f46; }
+    .tag--amber { background: #fef3c7; color: #92400e; }
+    .tag--blue { background: #dbeafe; color: #1e40af; }
+
+    .mini-charts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .mini-chart-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .mini-chart-title { font-size: 0.72rem; font-weight: 700; margin-bottom: 4px; }
+    .mini-chart-sub { font-size: 0.67rem; color: var(--muted); }
+    .disclaimer {
+      font-size: 0.68rem;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ---------- Timeline & Budget ---------- */
+    .timeline-list {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      padding-left: 16px;
+    }
+    .timeline-list::before {
+      content: '';
+      position: absolute;
+      left: 29px;
+      top: 16px;
+      bottom: 16px;
+      width: 2px;
+      background: #bfdbfe;
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 16px;
+      align-items: start;
+      position: relative;
+    }
+    .tl-step {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 5px var(--bg-soft);
+      position: relative;
+      z-index: 2;
+    }
+    .tl-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .tl-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tl-period {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--bg-tint);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .tl-weeks { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .tl-title { margin: 0 0 6px; font-size: 1.02rem; font-weight: 700; }
+    .tl-tasks { margin: 0 0 10px; font-size: 0.88rem; color: var(--ink-2); }
+    .tl-deliverable {
+      font-size: 0.82rem;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 7px 11px;
+      border-radius: 10px;
+    }
+
+    /* Budget Card */
+    .budget-card {
+      margin-top: 32px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .budget-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .budget-total-badge {
+      font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--bg-tint);
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 1px solid #bfdbfe;
+    }
+    .budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    .budget-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--bg-soft);
+      color: var(--ink-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .budget-table td {
+      padding: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+    .budget-cat { font-weight: 700; color: var(--ink); }
+    .budget-detail { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .num-col { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .pct-col { width: 130px; font-size: 0.78rem; color: var(--muted); }
+    .pct-bar-wrap {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .pct-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      border-radius: 999px;
+    }
+    .budget-note {
+      margin: 14px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--bg-soft);
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+
+    /* ---------- Impact & 3-Phase Roadmap ---------- */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .impact-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .impact-metric {
+      font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .impact-title { margin: 0 0 6px; font-size: 0.95rem; font-weight: 700; }
+    .impact-desc { margin: 0 0 12px; font-size: 0.83rem; color: var(--ink-2); flex: 1; }
+    .impact-source {
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid #f1f5f9;
+      padding-top: 8px;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .roadmap-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .roadmap-phase {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--bg-tint);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .roadmap-title { margin: 0 0 10px; font-size: 1rem; font-weight: 700; }
+    .roadmap-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--ink-2);
+    }
+    .roadmap-list li { margin-bottom: 8px; }
+
+    /* ---------- Q&A Accordion ---------- */
+    .qa-list { display: grid; gap: 12px; }
+    .qa-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    .qa-item.is-open { border-color: #93c5fd; box-shadow: var(--shadow); }
+    .qa-trigger {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .qa-q-wrap { display: flex; align-items: flex-start; gap: 10px; }
+    .qa-badge {
+      flex-shrink: 0;
+      background: var(--bg-tint);
+      color: var(--blue);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+      margin-top: 2px;
+    }
+    .qa-question { font-size: 0.96rem; font-weight: 700; color: var(--ink); }
+    .qa-chevron {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--blue);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s;
+    }
+    .qa-item.is-open .qa-chevron { transform: rotate(45deg); background: var(--bg-tint); }
+    .qa-panel {
+      display: none;
+      padding: 0 20px 18px 58px;
+    }
+    .qa-item.is-open .qa-panel { display: block; }
+    .qa-answer { margin: 0 0 10px; font-size: 0.9rem; color: var(--ink-2); }
+    .qa-ref {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg-soft);
+      border-left: 3px solid var(--sky);
+      padding: 7px 12px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 44px 0;
+      font-size: 0.88rem;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .footer-brand { color: #fff; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .footer-team-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 18px;
+      min-width: 260px;
+      font-size: 0.84rem;
+    }
+    .footer-team-box div { margin-bottom: 4px; }
+    .footer-team-box strong { color: #fff; }
+
+    /* ---------- Responsive (Mobile-First Polish) ---------- */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .asm-grid,
+      .exploded-grid,
+      .software-pair { grid-template-columns: 1fr; }
+      .stats-grid,
+      .roadmap-grid { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .nav-toggle { display: inline-block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 20px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+      }
+      .nav-links.is-open { display: flex; }
+      .section { padding: 52px 0; }
+      .solution-block { padding: 18px; }
+      .pm-mobile-hint { display: block; }
+      .impact-grid,
+      .part-quick-list,
+      .mini-charts { grid-template-columns: 1fr; }
+      .patient-strip { grid-template-columns: repeat(2, 1fr); }
+      .callout-pill { font-size: 9.5px; padding: 2px 6px; }
+      .qa-panel { padding: 0 16px 16px 16px; }
+      .pct-col { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link">
+        <span class="brand-mark">NG</span>
+        <span id="nav-brand">NidraGuard</span>
+      </a>
+
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="เปิดเมนู">เมนู ☰</button>
+
+      <nav id="nav-links" class="nav-links" aria-label="เมนูหลัก">
+        <a href="#problem">ปัญหา</a>
+        <a href="#solution">โซลูชั่น</a>
+        <a href="#timeline">Timeline &amp; งบ</a>
+        <a href="#impact">ผลลัพธ์ &amp; Roadmap</a>
+        <a href="#qa">Q&amp;A</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Aging Society Innovation Showcase</span>
+        <h1 id="hero-name" class="hero-title">NidraGuard</h1>
+        <p id="hero-thai-title" class="hero-thai">ท็อปเปอร์ปรับสรีระ เฝ้าระวังยามนิทรา</p>
+        <p id="hero-subtitle" class="hero-sub"></p>
+        <p id="hero-desc" class="hero-desc"></p>
+
+        <div id="hero-badges" class="hero-badges"></div>
+
+        <div class="hero-actions">
+          <a href="#exploded-section" class="btn btn--primary">สำรวจโครงสร้างแยกส่วน (Exploded View)</a>
+          <a href="#software-section" class="btn btn--outline">ลองเล่น LINE OA &amp; รายงานแพทย์</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="./assets/core-assembled.jpg" alt="NidraGuard โครงสร้างภายในประกอบสำเร็จ" />
+        <div class="visual-caption">
+          ภาพ 3D โครงสร้างภายในประกอบสำเร็จ: แผ่นเซนเซอร์บางพริ้วยึดกระดุมขอบเหนือถุงลม 6 โซน + สายรวมเส้นเดียว + กล่องเก็บเสียงและรีโมตมีสาย
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Problem -->
+  <section id="problem" class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <div id="prob-tag" class="section-tag"></div>
+        <h2 id="prob-title" class="section-title"></h2>
+        <p id="prob-intro" class="section-intro"></p>
+      </div>
+
+      <div id="problem-stats" class="stats-grid"></div>
+
+      <h3 id="limit-title" class="sub-heading"></h3>
+      <div id="limitations-grid"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: Solution -->
+  <section id="solution" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">02 · OUR SOLUTION — NIDRAGUARD</div>
+        <h2 class="section-title">นวัตกรรมฟูกอัจฉริยะแบบวางทับฟูกเดิม (Closed-Loop System)</h2>
+        <p class="section-intro">
+          ออกแบบครบวงจรตั้งแต่ฮาร์ดแวร์เกรดเครื่องมือแพทย์ ไปจนถึงการแจ้งเตือนผ่าน LINE OA และใบรายงานสรุปสำหรับแพทย์
+        </p>
+      </div>
+
+      <!-- 2.1 Assembled Core -->
+      <div class="solution-block">
+        <div id="asm-tag" class="section-tag"></div>
+        <h3 id="asm-title" class="section-title" style="font-size:1.38rem"></h3>
+        <p id="asm-desc" class="section-intro" style="margin-bottom:20px"></p>
+
+        <div class="asm-grid">
+          <div class="asm-img-wrap">
+            <img src="./assets/core-assembled.jpg" alt="NidraGuard ประกอบสำเร็จ ถุงลม 6 โซนและแผ่นเซนเซอร์" />
+          </div>
+          <div id="asm-highlights" class="feature-list"></div>
+        </div>
+      </div>
+
+      <!-- 2.2 Interactive Exploded View -->
+      <div id="exploded-section" class="solution-block">
+        <div class="block-top-bar">
+          <div>
+            <div class="section-tag">2.2 · INTERACTIVE EXPLODED VIEW</div>
+            <h3 class="section-title" style="font-size:1.38rem;margin-bottom:4px">
+              โครงสร้างแยกส่วน 7 ชิ้นส่วน (คลิกที่หมายเลขเพื่อดูสเปก)
+            </h3>
+            <p class="section-intro" style="font-size:0.88rem">
+              แตะจุดหมายเลขบนภาพ หรือเลือกจากปุ่มรายการด้านขวาเพื่อดูรายละเอียดหน้าที่ สเปกเกรดการแพทย์ และประโยชน์ต่อผู้สูงอายุ
+            </p>
+          </div>
+          <button type="button" id="toggle-callouts-btn" class="btn btn--outline" style="padding:8px 14px;font-size:0.82rem">
+            ซ่อนเส้นชี้ทั้งหมด
+          </button>
+        </div>
+
+        <div class="exploded-grid">
+          <div class="exploded-stage">
+            <img src="./assets/exploded-view.jpg" alt="NidraGuard Exploded View 7 ชิ้นส่วน" />
+            <svg id="callout-svg" class="callout-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            <div id="hotspots-layer" class="hotspots-layer"></div>
+          </div>
+
+          <div>
+            <div id="part-detail-card" class="part-detail-card"></div>
+            <div id="part-quick-list" class="part-quick-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.3 LINE OA + Doctor-Ready Report Side-by-Side -->
+      <div id="software-section" class="solution-block">
+        <div class="block-top-bar">
+          <div>
+            <div class="section-tag">2.3 · LINE OA + LIFF &amp; DOCTOR-READY 1-PAGE REPORT</div>
+            <h3 class="section-title" style="font-size:1.38rem;margin-bottom:4px">
+              ตัวอย่างหน้าจอ LINE OA (ลูกหลาน) คู่กับใบรายงานแพทย์ 1 หน้า
+            </h3>
+            <p class="section-intro" style="font-size:0.88rem">
+              ลองกดสลับระดับการแจ้งเตือน 🟢🟡🔴 และกดดูหน้า Dashboard ใน LINE LIFF ได้จริง
+            </p>
+          </div>
+
+          <div class="alert-switch" role="group" aria-label="สลับระดับการแจ้งเตือน LINE">
+            <button type="button" class="alert-btn" data-alert="green">🟢 ปกติ</button>
+            <button type="button" class="alert-btn is-active" data-alert="amber">🟡 เฝ้าระวัง</button>
+            <button type="button" class="alert-btn" data-alert="red">🔴 ฉุกเฉิน</button>
+          </div>
+        </div>
+
+        <div class="software-pair">
+          <!-- Left: LINE OA Phone Mockup -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="line-header">
+                <div class="line-brand">
+                  <div class="line-avatar">NG</div>
+                  <div>
+                    <div class="line-name">NidraGuard Care ✓</div>
+                    <div class="line-sub">คุณสมชาย (68 ปี) · Baseline 14 วัน</div>
+                  </div>
+                </div>
+                <div class="line-tab-btns">
+                  <button type="button" class="line-tab-btn is-active" data-phone-tab="chat">แชท</button>
+                  <button type="button" class="line-tab-btn" data-phone-tab="liff">LIFF</button>
+                </div>
+              </div>
+
+              <!-- Phone Tab 1: Chat -->
+              <div id="phone-tab-chat" class="phone-body">
+                <div class="phone-time"><span>วันนี้ · 07:05 น.</span></div>
+                <div id="line-flex-card" class="line-card"></div>
+              </div>
+
+              <!-- Phone Tab 2: LIFF Dashboard -->
+              <div id="phone-tab-liff" class="liff-view" hidden>
+                <div class="liff-top">
+                  <div>
+                    <div style="font-size:0.78rem;font-weight:700">NidraGuard LIFF Dashboard</div>
+                    <div style="font-size:0.66rem;color:#64748b">เทียบ Personal Baseline 14 วัน</div>
+                  </div>
+                  <button type="button" id="back-to-chat-btn" style="border:0;background:none;color:#2563eb;font-size:0.72rem;font-weight:700;cursor:pointer">
+                    ← กลับแชท
+                  </button>
+                </div>
+
+                <div class="liff-kpis">
+                  <div class="liff-kpi">
+                    <small>หลับลึก (NREM 3)</small>
+                    <strong style="color:#2563eb">1 ชม. 22 น.</strong>
+                    <span>▲ +12% จากฐานเดิม</span>
+                  </div>
+                  <div class="liff-kpi">
+                    <small>หยุดหายใจท่านอนหงาย</small>
+                    <strong style="color:#d97706">18.2 /ชม.</strong>
+                    <span style="color:#d97706">▲ เสี่ยง POSA</span>
+                  </div>
+                  <div class="liff-kpi">
+                    <small>ชีพจรเฉลี่ย (HR)</small>
+                    <strong>62 bpm</strong>
+                    <span>ปกติ (ฐาน 60–64)</span>
+                  </div>
+                  <div class="liff-kpi">
+                    <small>หายใจเฉลี่ย (RR)</small>
+                    <strong>14.2 /นาที</strong>
+                    <span>ปกติ (ฐาน 13–15)</span>
+                  </div>
+                </div>
+
+                <div class="liff-box">
+                  <strong style="display:block;margin-bottom:4px">สัดส่วนท่านอน &amp; ถุงลม 6 โซนเมื่อคืน</strong>
+                  <div class="bar-split">
+                    <div style="width:65%;background:#2563eb"></div>
+                    <div style="width:35%;background:#f59e0b"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:6px">
+                    <span>🔵 นอนตะแคง 65%</span>
+                    <span>🟡 นอนหงาย 35%</span>
+                  </div>
+                  <div>• คลายจุดกดทับไหล่-สะโพก: <strong>4 ครั้ง</strong></div>
+                  <div>• ดันไหล่พลิกตัวแก้กรน: <strong>2 ครั้ง</strong></div>
+                  <div>• โหมด Deep Sleep Protection: <strong>ทำงานปกติ</strong></div>
+                </div>
+
+                <div class="liff-box" style="display:flex;justify-content:space-between;align-items:center">
+                  <span>สถานะ Topper 6 โซน</span>
+                  <span class="tag tag--green">● ออนไลน์ · แรงดันปกติ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Doctor-Ready 1-Page Report -->
+          <div id="doctor-report-card" class="report-card">
+            <div class="report-head">
+              <div>
+                <span class="report-pill">Doctor-Ready 1-Page Report</span>
+                <h4 class="report-title">Nocturnal Sleep &amp; Vital Screening Summary</h4>
+                <p class="report-meta">
+                  NidraGuard · ช่วงข้อมูล 30 วัน (บันทึกสำเร็จ 29/30 คืน) · เทียบ Personal Baseline 14 วันแรก
+                </p>
+              </div>
+              <div class="qr-chip">
+                <svg width="38" height="38" viewBox="0 0 21 21" aria-hidden="true">
+                  <rect width="21" height="21" fill="#ffffff" />
+                  <path d="M1,1 h6 v6 h-6 z M2,2 v4 h4 v-4 z M3,3 h2 v2 h-2 z M14,1 h6 v6 h-6 z M15,2 v4 h4 v-4 z M16,3 h2 v2 h-2 z M1,14 h6 v6 h-6 z M2,15 v4 h4 v-4 z M3,16 h2 v2 h-2 z M9,2 h2 v2 h-2 z M9,6 h2 v3 h-2 z M12,4 h1 v4 h-1 z M8,10 h4 v2 h-4 z M14,9 h3 v2 h-3 z M18,9 h2 v3 h-2 z M9,14 h2 v2 h-2 z M12,13 h3 v2 h-3 z M16,14 h4 v2 h-4 z M11,17 h3 v3 h-3 z M16,17 h2 v3 h-2 z M19,18 h1 v2 h-1 z" fill="#0F172A" />
+                </svg>
+                <div>
+                  <strong>Digital Copy</strong><br />
+                  HL7 FHIR Ready
+                </div>
+              </div>
+            </div>
+
+            <div class="patient-strip">
+              <div><small>ผู้ใช้งาน</small><strong>นายสมชาย ใจดี (68 ปี)</strong></div>
+              <div><small>โรคประจำตัว</small><strong>ความดันโลหิตสูง (HTN)</strong></div>
+              <div><small>ยาประจำ</small><strong>Amlodipine 5 mg OD</strong></div>
+              <div><small>สถานะคัดกรอง</small><strong style="color:#d97706">🟡 เสี่ยง POSA</strong></div>
+            </div>
+
+            <div class="flag-box">
+              <strong>⚑ Key Anomaly Flags (สรุปให้แพทย์อ่านจบใน 30 วินาที)</strong>
+              <ul>
+                <li><strong>Positional OSA Pattern:</strong> หยุดหายใจชั่วคราวเฉลี่ย <strong>18.2 ครั้ง/ชม. เฉพาะท่านอนหงาย</strong> เทียบกับ <strong>3.1 ครั้ง/ชม. ในท่านอนตะแคง</strong> (ถุงลมช่วยดันพลิกตัวลดเวลานอนหงายลงได้ 42%)</li>
+                <li><strong>Deep Sleep Improvement:</strong> Sleep Efficiency เพิ่มจาก 78% → <strong>84%</strong> หลังเปิดโหมดคลายจุดกดทับไหล่-สะโพก</li>
+                <li><strong>Acute Infection Screen:</strong> ชีพจรกลางคืน (62 bpm) และหายใจ (14.2 /นาที) อยู่ในเกณฑ์ Baseline ±4% ยังไม่พบสัญญาณติดเชื้อเฉียบพลัน</li>
+              </ul>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>พารามิเตอร์ที่ตรวจวัด</th>
+                    <th>Baseline (14 วันแรก)</th>
+                    <th>เฉลี่ย 7 วันล่าสุด</th>
+                    <th>สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Nocturnal Heart Rate (HR)</td>
+                    <td>61.0 ± 2.4 bpm</td>
+                    <td><strong>62.1 bpm</strong></td>
+                    <td><span class="tag tag--green">ปกติ (+1.8%)</span></td>
+                  </tr>
+                  <tr>
+                    <td>Nocturnal Respiratory Rate (RR)</td>
+                    <td>14.0 ± 0.9 /นาที</td>
+                    <td><strong>14.2 /นาที</strong></td>
+                    <td><span class="tag tag--green">ปกติ (+1.4%)</span></td>
+                  </tr>
+                  <tr style="background:#fffbeb">
+                    <td>Est. Respiratory Pause (หงาย / ตะแคง)</td>
+                    <td>14.5 / 2.8 ครั้ง/ชม.</td>
+                    <td><strong style="color:#b45309">18.2 / 3.1 ครั้ง/ชม.</strong></td>
+                    <td><span class="tag tag--amber">↑ เสี่ยง POSA</span></td>
+                  </tr>
+                  <tr>
+                    <td>Sleep Efficiency &amp; Est. NREM 3</td>
+                    <td>78% (1 ชม. 13 น.)</td>
+                    <td><strong style="color:#1d4ed8">84% (1 ชม. 22 น.)</strong></td>
+                    <td><span class="tag tag--blue">ดีขึ้น (+6%)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mini-charts">
+              <div class="mini-chart-card">
+                <div class="mini-chart-title">แนวโน้มชีพจรกลางคืน HR (30 วัน)</div>
+                <svg viewBox="0 0 200 52" style="width:100%;height:50px">
+                  <line x1="0" y1="28" x2="200" y2="28" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3" />
+                  <polyline fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    points="6,30 22,27 38,29 54,26 70,31 86,28 102,27 118,29 134,26 150,28 166,27 182,26 194,27" />
+                </svg>
+                <div class="mini-chart-sub">คงที่ใกล้ Baseline 61 bpm ไม่พบการพุ่งฉับพลัน</div>
+              </div>
+
+              <div class="mini-chart-card">
+                <div class="mini-chart-title">หยุดหายใจท่านอนหงาย (ครั้ง/ชม.)</div>
+                <svg viewBox="0 0 200 52" style="width:100%;height:50px">
+                  <line x1="0" y1="26" x2="200" y2="26" stroke="#F59E0B" stroke-width="1" stroke-dasharray="3 3" />
+                  <polyline fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    points="6,36 22,34 38,32 54,33 70,30 86,29 102,25 118,23 134,19 150,17 166,14 182,12 194,11" />
+                </svg>
+                <div class="mini-chart-sub" style="color:#b45309">สูงกว่าเกณฑ์ 15 ครั้ง/ชม. แนะนำพิจารณาส่ง Home Sleep Test</div>
+              </div>
+            </div>
+
+            <div class="disclaimer">
+              <strong>Medical Disclaimer:</strong> ข้อมูลจากการตรวจวัดไร้สัมผัส (PVDF BCG + FlexiForce + Bedside Snore Freq) เพื่อใช้เป็นเครื่องมือคัดกรองและติดตามแนวโน้มเบื้องต้นเท่านั้น ไม่ใช่การวินิจฉัยทางการแพทย์ แนะนำพิจารณาส่งตรวจยืนยันด้วย PSG / Home Sleep Test ตามดุลยพินิจแพทย์
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Timeline & Prototype Budget -->
+  <section id="timeline" class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">03 · PROTOTYPE TIMELINE &amp; BUDGET</div>
+        <h2 class="section-title">แผนพัฒนาต้นแบบ 6 เดือน (24 สัปดาห์) และสรุปงบประมาณ</h2>
+        <p class="section-intro">
+          วางแผนตามขั้นตอนงานวิจัยและพัฒนา (R&amp;D) จริง ครอบคลุมตั้งแต่การจูนวงจร BCG เก็บข้อมูลเทรน AI 8 จุด ไปจนถึงการทดสอบนำร่องในผู้สูงอายุคนละ 21 คืน
+        </p>
+      </div>
+
+      <div id="timeline-list" class="timeline-list"></div>
+
+      <!-- Budget Summary under Timeline -->
+      <div class="budget-card">
+        <div class="budget-head">
+          <div>
+            <div class="section-tag" style="margin-bottom:4px">PROTOTYPE BUDGET SUMMARY</div>
+            <h3 style="margin:0;font-size:1.25rem;font-weight:700">สรุปประมาณการงบประมาณโครงการต้นแบบ (6 เดือน)</h3>
+          </div>
+          <div id="budget-total" class="budget-total-badge">100,000 บาท</div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:0">
+          <table class="budget-table">
+            <thead>
+              <tr>
+                <th>หมวดงบประมาณและรายละเอียด</th>
+                <th class="num-col">งบประมาณ (บาท)</th>
+                <th class="pct-col">สัดส่วน</th>
+              </tr>
+            </thead>
+            <tbody id="budget-tbody"></tbody>
+          </table>
+        </div>
+
+        <p id="budget-note" class="budget-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Expected Impact & 3-Phase Roadmap -->
+  <section id="impact" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">04 · EXPECTED IMPACT &amp; 3-PHASE ROADMAP</div>
+        <h2 class="section-title">ผลลัพธ์ที่คาดหวังและแผนการขยายผล 3 ระยะ</h2>
+        <p class="section-intro">
+          ตัวเลขผลลัพธ์อ้างอิงจากงานวิจัยทางคลินิกและวิศวกรรมชีวการแพทย์ที่ตรวจสอบได้ พร้อมแผนขยายผลเชิงพาณิชย์และสาธารณสุขหลังจบต้นแบบเดือนที่ 6
+        </p>
+      </div>
+
+      <div id="impact-grid" class="impact-grid"></div>
+
+      <h3 class="sub-heading">แผนต่อยอดและขยายผล 3 ระยะ (หลังจบต้นแบบเดือนที่ 6)</h3>
+      <div id="roadmap-grid" class="roadmap-grid"></div>
+    </div>
+  </section>
+
+  <!-- Section 5: Q&A -->
+  <section id="qa" class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">05 · FREQUENTLY ASKED QUESTIONS &amp; EVIDENCE</div>
+        <h2 class="section-title">Q&amp;A คำถามเจาะลึกด้านวิศวกรรม การแพทย์ และธุรกิจ</h2>
+        <p class="section-intro">
+          รวบรวมคำถามสำคัญที่คณะกรรมการอาจสงสัย พร้อมคำตอบเชิงวิศวกรรมและแหล่งอ้างอิงทางวิชาการ (คลิกที่แต่ละข้อเพื่อเปิดอ่าน)
+        </p>
+      </div>
+
+      <div id="qa-list" class="qa-list"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">NidraGuard — ท็อปเปอร์ปรับสรีระ เฝ้าระวังยามนิทรา</div>
+        <div id="footer-note"></div>
+      </div>
+
+      <div class="footer-team-box">
+        <div><strong>ทีมพัฒนา:</strong> <span id="footer-team"></span></div>
+        <div><strong>สมาชิก:</strong> <span id="footer-members"></span></div>
+        <div><strong>สถาบัน:</strong> <span id="footer-inst"></span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
