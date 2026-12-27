@@ -588,48 +588,42 @@
       color: #065f46;
     }
 
-    .part-quick-list {
+    .part-inspector-layout {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+    .part-num-rail {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      margin-top: 14px;
     }
     .part-list-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 11px;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: #fff;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink-2);
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s;
-    }
-    .part-list-btn:hover { border-color: var(--blue); }
-    .part-list-btn.is-active {
-      background: var(--bg-tint);
-      border-color: var(--blue);
-      color: var(--blue-dark);
-    }
-    .part-list-num {
-      flex-shrink: 0;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #e0f2fe;
-      color: var(--blue);
-      font-size: 0.74rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
       font-weight: 700;
+      color: var(--ink-2);
       display: grid;
       place-items: center;
+      cursor: pointer;
+      transition: all 0.15s;
     }
-    .part-list-btn.is-active .part-list-num {
+    .part-list-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .part-list-btn.is-active {
       background: var(--blue);
+      border-color: var(--blue);
       color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
 
     /* ---------- Solution 2.3: LINE OA + Doctor-Ready Report Side-by-Side ---------- */
@@ -1261,8 +1255,17 @@
       .solution-block { padding: 18px; }
       .pm-mobile-hint { display: block; }
       .feature-list--grid,
-      .impact-grid,
-      .part-quick-list { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .part-inspector-layout {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 8px;
+      }
+      .part-list-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 0.86rem;
+      }
+      .part-detail-card { padding: 16px; }
       .callout-pill { font-size: 9.5px; padding: 2px 6px; }
       .qa-panel { padding: 0 16px 16px 16px; }
       .pct-col { display: none; }
@@ -1367,9 +1370,9 @@
             <div id="hotspots-layer" class="hotspots-layer"></div>
           </div>
 
-          <div>
+          <div class="part-inspector-layout">
+            <div id="part-quick-list" class="part-num-rail" role="tablist" aria-label="เลือกชิ้นส่วน 1-7"></div>
             <div id="part-detail-card" class="part-detail-card"></div>
-            <div id="part-quick-list" class="part-quick-list"></div>
           </div>
         </div>
       </div>
