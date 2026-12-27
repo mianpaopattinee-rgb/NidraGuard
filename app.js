@@ -567,4 +567,28 @@
       a.addEventListener('click', () => navLinks.classList.remove('is-open'));
     });
   }
+  // ---------- 11. Proportional Image-Like Scaling for Doctor-Ready Report ----------
+  function scaleDoctorReport() {
+    const outer = document.getElementById('report-scale-outer');
+    const card = document.getElementById('doctor-report-card');
+    if (!outer || !card) return;
+
+    const baseWidth = 700;
+    const availWidth = outer.clientWidth;
+    if (availWidth >= baseWidth) {
+      card.style.width = '100%';
+      card.style.transform = 'none';
+      outer.style.height = 'auto';
+    } else {
+      const scale = availWidth / baseWidth;
+      card.style.width = baseWidth + 'px';
+      card.style.transform = `scale(${scale})`;
+      outer.style.height = Math.ceil(card.offsetHeight * scale) + 'px';
+    }
+  }
+
+  window.addEventListener('resize', scaleDoctorReport);
+  window.addEventListener('load', scaleDoctorReport);
+  scaleDoctorReport();
+  setTimeout(scaleDoctorReport, 300);
 })();
