@@ -279,9 +279,8 @@
     partList.innerHTML = D.explodedParts
       .map(
         (p) => `
-        <button type="button" class="part-list-btn ${p.id === selectedPartId ? 'is-active' : ''}" data-part="${p.id}">
-          <span class="part-list-num">${p.num}</span>
-          <span class="part-list-name">${p.shortLabel}</span>
+        <button type="button" class="part-list-btn ${p.id === selectedPartId ? 'is-active' : ''}" data-part="${p.id}" title="${p.num}. ${p.shortLabel}" aria-label="${p.num}. ${p.shortLabel}">
+          ${p.num}
         </button>
       `
       )
