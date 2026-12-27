@@ -50,6 +50,7 @@
           <div class="stat-unit">${s.unit}</div>
           <h3 class="stat-label">${s.label}</h3>
           <p class="stat-desc">${s.desc}</p>
+          ${s.riskTag ? `<div class="stat-risk-tag">${s.riskTag}</div>` : ''}
           <div class="stat-source">อ้างอิง: ${s.source}</div>
         </article>
       `
