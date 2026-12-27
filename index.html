@@ -367,29 +367,50 @@
 
     /* ---------- Competitive Positioning Map (True X-Y Chart) ---------- */
     .pm-wrapper {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow);
     }
     .pm-mobile-hint {
       display: none;
       text-align: center;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--blue);
       background: var(--bg-tint);
-      padding: 5px 10px;
-      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 10px;
       margin-bottom: 10px;
     }
     .pm-scroll {
+      width: 100%;
+      max-width: 100%;
       overflow-x: auto;
+      overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: #93c5fd #f1f5f9;
     }
+    .pm-scroll::-webkit-scrollbar { height: 7px; }
+    .pm-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 999px; }
+    .pm-scroll::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 999px; }
     .pm-canvas {
-      min-width: 740px;
+      width: 100%;
+      min-width: 880px;
+    }
+    .pm-canvas svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
     }
 
     /* ---------- Solution 2.1: Assembled ---------- */
@@ -1266,6 +1287,11 @@
       .impact-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
+    @media (max-width: 960px) {
+      .pm-mobile-hint { display: block; }
+      .pm-canvas { width: 920px; min-width: 920px; }
+    }
+
     @media (max-width: 680px) {
       .nav-toggle { display: inline-block; }
       .nav-links {
@@ -1357,7 +1383,7 @@
       <div class="hero-visual">
         <img src="./assets/core-assembled.jpg" alt="NidraGuard โครงสร้างภายในประกอบสำเร็จ" />
         <div class="visual-caption">
-          ภาพ 3D โครงสร้างภายในประกอบสำเร็จ: แผ่นเซนเซอร์ยึดกระดุมขอบเหนือถุงลม + สายท่อ + กล่องควบคุมและรีโมต
+          ภาพ 3D โครงสร้างภายในประกอบสำเร็จ: แผ่นเซนเซอร์บางพริ้วยึดกระดุมขอบเหนือถุงลม 6 โซน + สายรวมเส้นเดียว + กล่องเก็บเสียงและรีโมตมีสาย
         </div>
       </div>
     </div>
@@ -1427,7 +1453,7 @@
           <div>
             <div class="section-tag">2.2 · LINE OA + LIFF &amp; DOCTOR-READY 1-PAGE REPORT</div>
             <h3 class="section-title" style="font-size:1.38rem;margin-bottom:4px">
-              ตัวอย่างหน้าจอ LINE OA (ลูกหลาน) คู่กับใบรายงานแพทย์ (คลิกเพื่อดูตัวอย่างได้)
+              ตัวอย่างหน้าจอ LINE OA (ลูกหลาน) คู่กับใบรายงานแพทย์ 1 หน้า
             </h3>
             <p class="section-intro" style="font-size:0.88rem">
               ลองกดสลับระดับการแจ้งเตือน 🟢🟡🔴 และกดดูหน้า Dashboard ใน LINE LIFF ได้จริง
@@ -1528,8 +1554,8 @@
           <div id="doctor-report-card" class="report-card">
             <div class="report-head">
               <div>
-                <span class="report-pill">Nocturnal Sleep &amp; Vital Screening Summary</span>
-                <h4 class="report-title">ใบรายงานแพทย์</h4>
+                <span class="report-pill">Doctor-Ready 1-Page Report</span>
+                <h4 class="report-title">Nocturnal Sleep &amp; Vital Screening Summary</h4>
                 <p class="report-meta">
                   NidraGuard · ช่วงข้อมูล 30 วัน (บันทึกสำเร็จ 29/30 คืน) · เทียบ Personal Baseline 14 วันแรก
                 </p>
