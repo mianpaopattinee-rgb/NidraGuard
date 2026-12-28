@@ -434,7 +434,7 @@
 
   renderLineMockup();
 
-  // ---------- 6. Populate Timeline & Budget ----------
+  // ---------- 6. Populate Timeline (Accordion - Closed by Default) & Budget ----------
   const timelineEl = document.getElementById('timeline-list');
   if (timelineEl) {
     timelineEl.innerHTML = D.timeline
@@ -445,18 +445,33 @@
             <span class="tl-step">${idx + 1}</span>
           </div>
           <div class="tl-card">
-            <div class="tl-meta">
-              <span class="tl-period">${t.period}</span>
-              <span class="tl-weeks">${t.weeks}</span>
+            <button type="button" class="tl-trigger" aria-expanded="false">
+              <div class="tl-head-content">
+                <div class="tl-meta">
+                  <span class="tl-period">${t.period}</span>
+                  <span class="tl-weeks">${t.weeks}</span>
+                </div>
+                <h3 class="tl-title">${t.title}</h3>
+              </div>
+              <span class="tl-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="tl-panel">
+              <p class="tl-tasks">${t.tasks}</p>
+              <div class="tl-deliverable"><strong>ผลลัพธ์ (Deliverable):</strong> ${t.deliverable}</div>
             </div>
-            <h3 class="tl-title">${t.title}</h3>
-            <p class="tl-tasks">${t.tasks}</p>
-            <div class="tl-deliverable"><strong>ผลลัพธ์ (Deliverable):</strong> ${t.deliverable}</div>
           </div>
         </div>
       `
       )
       .join('');
+
+    timelineEl.querySelectorAll('.tl-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.tl-item');
+        const isOpen = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    });
   }
 
   setText('budget-total', D.budget.total);
