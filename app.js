@@ -477,27 +477,79 @@
   setText('budget-total', D.budget.total);
   setText('budget-note', D.budget.note);
 
-  const budgetBody = document.getElementById('budget-tbody');
-  if (budgetBody) {
-    budgetBody.innerHTML = D.budget.items
+  const budgetChartEl = document.getElementById('budget-chart');
+  const budgetLegendEl = document.getElementById('budget-legend');
+  if (budgetChartEl && budgetLegendEl && D.budget.items) {
+    const colors = ['#2563EB', '#0EA5E9', '#06B6D4', '#6366F1', '#10B981', '#F59E0B'];
+    const r = 82;
+    const circ = 2 * Math.PI * r;
+    let offset = 0;
+
+    const slicesSvg = D.budget.items
+      .map((b, i) => {
+        const segLen = (b.pct / 100) * circ;
+        const gap = 2.2;
+        const dash = Math.max(2, segLen - gap);
+        const slice = `<circle class="budget-slice" data-bidx="${i}" cx="120" cy="120" r="${r}" fill="none" stroke="${colors[i % colors.length]}" stroke-width="34" stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 120 120)"><title>${b.category}: ${b.amount} บาท (${b.pct.toFixed(1)}%)</title></circle>`;
+        offset += segLen;
+        return slice;
+      })
+      .join('');
+
+    budgetChartEl.innerHTML = `
+      <svg viewBox="0 0 240 240" class="budget-donut-svg" aria-label="กราฟวงกลมสัดส่วนงบประมาณ">
+        <circle cx="120" cy="120" r="${r}" fill="none" stroke="#f1f5f9" stroke-width="34"/>
+        ${slicesSvg}
+        <text x="120" y="114" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a" font-family="'Inter','IBM Plex Sans Thai',sans-serif">${D.budget.total.replace(' บาท', '')}</text>
+        <text x="120" y="135" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b" font-family="'IBM Plex Sans Thai',sans-serif">บาท (งบรวม 6 เดือน)</text>
+      </svg>
+    `;
+
+    budgetLegendEl.innerHTML = D.budget.items
       .map(
-        (b) => `
-        <tr>
-          <td>
-            <div class="budget-cat">${b.category}</div>
-            <div class="budget-detail">${b.detail}</div>
-          </td>
-          <td class="num-col"><strong>${b.amount}</strong></td>
-          <td class="pct-col">
-            <div class="pct-bar-wrap">
-              <div class="pct-bar" style="width:${Math.min(100, b.pct * 1.4)}%"></div>
-            </div>
-            <span>${b.pct.toFixed(1)}%</span>
-          </td>
-        </tr>
+        (b, i) => `
+        <div class="budget-acc-item" data-bidx="${i}">
+          <button type="button" class="budget-acc-trigger" aria-expanded="false">
+            <span class="budget-acc-left">
+              <span class="budget-dot" style="background:${colors[i % colors.length]}"></span>
+              <span class="budget-acc-cat">${b.category}</span>
+            </span>
+            <span class="budget-acc-right">
+              <span class="budget-acc-amt">
+                <strong>${b.amount} บ.</strong>
+                <small>${b.pct.toFixed(1)}%</small>
+              </span>
+              <span class="budget-acc-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </span>
+          </button>
+          <div class="budget-acc-panel">${b.detail}</div>
+        </div>
       `
       )
       .join('');
+
+    const toggleBudgetItem = (idx) => {
+      const item = budgetLegendEl.querySelector(`.budget-acc-item[data-bidx="${idx}"]`);
+      const slice = budgetChartEl.querySelector(`.budget-slice[data-bidx="${idx}"]`);
+      if (!item) return;
+      const isOpen = item.classList.toggle('is-open');
+      const btn = item.querySelector('.budget-acc-trigger');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (slice) slice.classList.toggle('is-active', isOpen);
+    };
+
+    budgetLegendEl.querySelectorAll('.budget-acc-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = btn.closest('.budget-acc-item').dataset.bidx;
+        toggleBudgetItem(idx);
+      });
+    });
+
+    budgetChartEl.querySelectorAll('.budget-slice').forEach((slice) => {
+      slice.addEventListener('click', () => toggleBudgetItem(slice.dataset.bidx));
+    });
   }
 
   // ---------- 7. Populate Impacts & 3-Phase Roadmap ----------
