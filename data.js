@@ -362,7 +362,7 @@ window.NIDRAGUARD_DATA = {
       source: 'KGMU & Dozee, 2024 (Frontiers in Med Tech)',
     },
     {
-      metric: 'ประหยัดกว่าฟูก AI 3–5 เท่า',
+      metric: 'ประหยัดกว่าฟูกตปท. 3–5 เท่า',
       title: 'วางทับฟูกเดิมได้ทันที & ใช้ต่อเนื่อง > 90%',
       desc: 'ราคาขายคาดการณ์ 29,000–39,000 บ. (หรือเช่า 1,490 บ./เดือน) พร้อม Target KPI ใช้งานต่อเนื่องสูงเพราะไร้สัมผัส',
       source: 'Market Benchmark & Project Target KPI',
