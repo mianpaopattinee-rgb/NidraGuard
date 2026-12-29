@@ -1126,42 +1126,125 @@
       border-radius: 12px;
       border: 1px solid #bfdbfe;
     }
-    .budget-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
+    /* Budget Pie/Donut Chart + Collapsible Legend */
+    .budget-visual-grid {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
     }
-    .budget-table th {
-      text-align: left;
-      padding: 10px 12px;
-      background: var(--bg-soft);
-      color: var(--ink-2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    .budget-chart-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
-    .budget-table td {
-      padding: 12px;
-      border-bottom: 1px solid #f1f5f9;
-      vertical-align: top;
+    .budget-donut-svg {
+      width: 224px;
+      height: 224px;
+      overflow: visible;
     }
-    .budget-cat { font-weight: 700; color: var(--ink); }
-    .budget-detail { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .num-col { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .pct-col { width: 130px; font-size: 0.78rem; color: var(--muted); }
-    .pct-bar-wrap {
-      height: 7px;
-      background: #e2e8f0;
-      border-radius: 999px;
+    .budget-slice {
+      cursor: pointer;
+      transition: stroke-width 0.18s ease, opacity 0.18s ease;
+    }
+    .budget-slice:hover,
+    .budget-slice.is-active {
+      stroke-width: 39;
+    }
+    .budget-legend-list {
+      display: grid;
+      gap: 8px;
+    }
+    .budget-acc-item {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #fff;
       overflow: hidden;
-      margin-bottom: 4px;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .pct-bar {
-      height: 100%;
-      background: linear-gradient(90deg, #2563eb, #0ea5e9);
-      border-radius: 999px;
+    .budget-acc-item.is-open {
+      border-color: #93c5fd;
+      box-shadow: 0 4px 14px -6px rgba(37, 99, 235, 0.18);
+    }
+    .budget-acc-trigger {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .budget-acc-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .budget-dot {
+      flex-shrink: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .budget-acc-cat {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .budget-acc-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .budget-acc-amt {
+      text-align: right;
+      line-height: 1.2;
+    }
+    .budget-acc-amt strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .budget-acc-amt small {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .budget-acc-chevron {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s, background 0.15s;
+    }
+    .budget-acc-item.is-open .budget-acc-chevron {
+      transform: rotate(180deg);
+      background: var(--bg-tint);
+    }
+    .budget-acc-panel {
+      display: none;
+      padding: 0 14px 12px 36px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .budget-acc-item.is-open .budget-acc-panel {
+      display: block;
     }
     .budget-note {
-      margin: 14px 0 0;
+      margin: 16px 0 0;
       font-size: 0.8rem;
       color: var(--muted);
       background: var(--bg-soft);
@@ -1327,7 +1410,8 @@
       .hero-grid,
       .asm-grid,
       .exploded-grid,
-      .software-pair { grid-template-columns: 1fr; }
+      .software-pair,
+      .budget-visual-grid { grid-template-columns: 1fr; }
       .stats-grid,
       .roadmap-grid { grid-template-columns: 1fr; }
       .impact-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1732,17 +1816,9 @@
           <div id="budget-total" class="budget-total-badge">100,000 บาท</div>
         </div>
 
-        <div class="table-wrap" style="margin-bottom:0">
-          <table class="budget-table">
-            <thead>
-              <tr>
-                <th>หมวดงบประมาณและรายละเอียด</th>
-                <th class="num-col">งบประมาณ (บาท)</th>
-                <th class="pct-col">สัดส่วน</th>
-              </tr>
-            </thead>
-            <tbody id="budget-tbody"></tbody>
-          </table>
+        <div id="budget-visual" class="budget-visual-grid">
+          <div class="budget-chart-wrap" id="budget-chart"></div>
+          <div class="budget-legend-list" id="budget-legend"></div>
         </div>
 
         <p id="budget-note" class="budget-note"></p>
