@@ -579,28 +579,19 @@
       // Phase 3: Globe (Global Expansion & Standalone App)
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
     ];
-    const arrowHtml = `
-      <div class="roadmap-arrow" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="4" y1="12" x2="19" y2="12"></line>
-          <polyline points="13 6 19 12 13 18"></polyline>
-        </svg>
-      </div>
-    `;
     roadmapGrid.innerHTML = D.roadmap
       .map(
         (r, i) => `
-        <div class="roadmap-card">
-          <div class="roadmap-top">
-            <div class="roadmap-icon" aria-hidden="true">${phaseIcons[i % phaseIcons.length]}</div>
+        <div class="roadmap-row">
+          <div class="roadmap-icon" aria-hidden="true">${phaseIcons[i % phaseIcons.length]}</div>
+          <div class="roadmap-card">
             <div class="roadmap-phase">Phase ${i + 1} · ${r.phase}</div>
+            <h3 class="roadmap-title">${r.title}</h3>
+            <ul class="roadmap-list">
+              ${r.points.map((pt) => `<li>${pt}</li>`).join('')}
+            </ul>
           </div>
-          <h3 class="roadmap-title">${r.title}</h3>
-          <ul class="roadmap-list">
-            ${r.points.map((pt) => `<li>${pt}</li>`).join('')}
-          </ul>
         </div>
-        ${i < D.roadmap.length - 1 ? arrowHtml : ''}
       `
       )
       .join('');
