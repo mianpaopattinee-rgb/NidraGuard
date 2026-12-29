@@ -100,12 +100,12 @@
               <line x1="38" y1="320" x2="1004" y2="320" stroke="#475569" stroke-width="2.2" marker-end="url(#arrowBlue)" marker-start="url(#arrowSlate)"/>
 
               <!-- Axis Labels -->
-              <rect x="255" y="10" width="530" height="28" rx="14" fill="#DBEAFE" stroke="#93C5FD"/>
-              <text x="520" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">
+              <rect x="210" y="10" width="620" height="28" rx="14" fill="#DBEAFE" stroke="#93C5FD"/>
+              <text x="520" y="29" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E40AF">
                 ▲ ${pm.yTop}
               </text>
 
-              <rect x="335" y="600" width="370" height="28" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
+              <rect x="320" y="600" width="400" height="28" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
               <text x="520" y="619" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">
                 ▼ ${pm.yBottom}
               </text>
@@ -120,50 +120,50 @@
               <!-- Quadrant Corner Labels -->
               <text x="68" y="84" font-size="11.5" font-weight="700" fill="#94A3B8">ง่าย/ไม่แพง แต่แก้สรีระไม่ได้</text>
               <text x="972" y="84" text-anchor="end" font-size="12" font-weight="800" fill="#1D4ED8">★ WHITE SPACE (ช่องว่างตลาด)</text>
-              <text x="68" y="564" font-size="11.5" font-weight="700" fill="#94A3B8">ไม่ปรับสรีระ &amp; ไม่คัดกรอง</text>
-              <text x="972" y="564" text-anchor="end" font-size="11.5" font-weight="700" fill="#94A3B8">แก้ปัญหา/ตรวจแม่น แต่แพงหรือยุ่งยาก</text>
+              <text x="68" y="564" font-size="11.5" font-weight="700" fill="#94A3B8">แค่ติดตามผล &amp; ไม่เหมาะกับห้องนอนไทย</text>
+              <text x="972" y="564" text-anchor="end" font-size="11.5" font-weight="700" fill="#94A3B8">แก้ปัญหา/ตรวจแม่น แต่แพงหรือใช้งานยาก</text>
 
               <!-- Top-Left 1: แผ่นวัดใต้ฟูกทั่วไป -->
-              <circle cx="458" cy="126" r="8" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
-              <line x1="450" y1="126" x2="438" y2="126" stroke="#94A3B8" stroke-width="1.4"/>
-              <rect x="210" y="100" width="228" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="224" y="121" font-size="12.5" font-weight="700" fill="#0F172A">แผ่นวัดใต้ฟูกทั่วไป</text>
-              <text x="224" y="139" font-size="11" fill="#64748B">วัดได้อย่างเดียว ไม่คลายจุดกดทับ</text>
+              <circle cx="458" cy="128" r="8" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="450" y1="128" x2="438" y2="128" stroke="#94A3B8" stroke-width="1.4"/>
+              <rect x="210" y="102" width="228" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <text x="224" y="123" font-size="12.5" font-weight="700" fill="#0F172A">แผ่นวัดใต้ฟูกทั่วไป</text>
+              <text x="224" y="141" font-size="11" fill="#64748B">วัดได้อย่างเดียว ไม่คลายจุดกดทับ</text>
 
-              <!-- Top-Left 2: เรดาร์หัวเตียง -->
-              <circle cx="378" cy="200" r="8" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
-              <line x1="370" y1="200" x2="358" y2="200" stroke="#94A3B8" stroke-width="1.4"/>
-              <rect x="108" y="174" width="250" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="122" y="195" font-size="12.5" font-weight="700" fill="#0F172A">เรดาร์หัวเตียง (mmWave)</text>
-              <text x="122" y="213" font-size="11" fill="#64748B">คลื่นเพี้ยนเมื่อเจอพัดลม/ผ้าม่านไทย</text>
+              <!-- Top-Left 2: Smartwatch / Ring -->
+              <circle cx="316" cy="248" r="8" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="308" y1="248" x2="296" y2="248" stroke="#94A3B8" stroke-width="1.4"/>
+              <rect x="66" y="222" width="230" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <text x="80" y="243" font-size="12.5" font-weight="700" fill="#0F172A">Smartwatch / Smart Ring</text>
+              <text x="80" y="261" font-size="11" fill="#64748B">อึดอัด ลืมชาร์จ และแก้กรนไม่ได้</text>
 
-              <!-- Top-Left 3: Smartwatch / Ring -->
-              <circle cx="96" cy="268" r="8" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
-              <line x1="104" y1="268" x2="116" y2="268" stroke="#94A3B8" stroke-width="1.4"/>
-              <rect x="116" y="242" width="248" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="130" y="263" font-size="12.5" font-weight="700" fill="#0F172A">Smartwatch / Smart Ring</text>
-              <text x="130" y="281" font-size="11" fill="#64748B">อึดอัด ลืมชาร์จ และแก้กรนไม่ได้</text>
-
-              <!-- Bottom-Left: ฟูกทั่วไป -->
-              <circle cx="122" cy="442" r="8" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2"/>
-              <line x1="130" y1="442" x2="144" y2="442" stroke="#CBD5E1" stroke-width="1.4"/>
-              <rect x="144" y="415" width="268" height="54" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="158" y="437" font-size="12.5" font-weight="700" fill="#334155">ฟูกแข็ง / นิ่มคงที่ทั่วไป</text>
-              <text x="158" y="456" font-size="11" fill="#64748B">เกิดจุดกดทับไหล่-สะโพก ไม่ตรวจโรค</text>
+              <!-- Bottom-Left: เรดาร์หัวเตียง (mmWave) -->
+              <circle cx="412" cy="404" r="8" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="404" y1="404" x2="392" y2="404" stroke="#94A3B8" stroke-width="1.4"/>
+              <rect x="136" y="378" width="256" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <text x="150" y="399" font-size="12.5" font-weight="700" fill="#0F172A">เรดาร์หัวเตียง (mmWave)</text>
+              <text x="150" y="417" font-size="11" fill="#64748B">คลื่นเพี้ยนเมื่อเจอพัดลม/ผ้าม่านไทย</text>
 
               <!-- Bottom-Right 1: ฟูก AI ต่างประเทศ -->
-              <circle cx="868" cy="388" r="9" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
-              <line x1="859" y1="388" x2="846" y2="388" stroke="#F59E0B" stroke-width="1.4"/>
-              <rect x="546" y="360" width="300" height="56" rx="10" fill="#FFFFFF" stroke="#FCD34D"/>
-              <text x="560" y="382" font-size="12.5" font-weight="700" fill="#92400E">ฟูก AI ต่างประเทศ (Bryte / DeRUCCI)</text>
-              <text x="560" y="402" font-size="11" fill="#B45309">90,000–200,000+ บ. ต้องโละเตียงเดิม</text>
+              <circle cx="892" cy="366" r="9" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="883" y1="366" x2="870" y2="366" stroke="#F59E0B" stroke-width="1.4"/>
+              <rect x="554" y="340" width="316" height="52" rx="10" fill="#FFFFFF" stroke="#FCD34D"/>
+              <text x="568" y="361" font-size="12.5" font-weight="700" fill="#92400E">ฟูก AI ต่างประเทศ (Bryte / DeRUCCI)</text>
+              <text x="568" y="379" font-size="11" fill="#B45309">90,000–200,000+ บ. ต้องโละเตียงเดิม</text>
 
-              <!-- Bottom-Right 2: ตรวจ PSG ใน รพ. -->
-              <circle cx="928" cy="482" r="9" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
-              <line x1="919" y1="482" x2="906" y2="482" stroke="#F59E0B" stroke-width="1.4"/>
-              <rect x="606" y="454" width="300" height="56" rx="10" fill="#FFFFFF" stroke="#FCD34D"/>
-              <text x="620" y="476" font-size="12.5" font-weight="700" fill="#92400E">ตรวจ PSG ในโรงพยาบาล</text>
-              <text x="620" y="496" font-size="11" fill="#B45309">คิวยาว 10,000–25,000+ บ./คืน นอนแปลกที่</text>
+              <!-- Bottom-Right 2: เครื่อง CPAP -->
+              <circle cx="810" cy="434" r="9" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="801" y1="434" x2="788" y2="434" stroke="#F59E0B" stroke-width="1.4"/>
+              <rect x="538" y="408" width="250" height="52" rx="10" fill="#FFFFFF" stroke="#FCD34D"/>
+              <text x="552" y="429" font-size="12.5" font-weight="700" fill="#92400E">เครื่อง CPAP (รักษา OSA)</text>
+              <text x="552" y="447" font-size="11" fill="#B45309">สวมหน้ากากอึดอัด ผู้สูงอายุทนใช้ยาก</text>
+
+              <!-- Bottom-Right 3: ตรวจ PSG ใน รพ. -->
+              <circle cx="566" cy="504" r="9" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="575" y1="504" x2="588" y2="504" stroke="#F59E0B" stroke-width="1.4"/>
+              <rect x="588" y="478" width="318" height="52" rx="10" fill="#FFFFFF" stroke="#FCD34D"/>
+              <text x="602" y="499" font-size="12.5" font-weight="700" fill="#92400E">ตรวจ PSG ในโรงพยาบาล</text>
+              <text x="602" y="517" font-size="11" fill="#B45309">แม่นสุดแต่ไม่ปรับสรีระ คิวยาว 10k–25k บ./คืน</text>
 
               <!-- Top-Right Hero: NidraGuard -->
               <circle cx="916" cy="164" r="26" fill="#2563EB" opacity="0.16"/>
