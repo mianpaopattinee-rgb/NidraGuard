@@ -20,7 +20,7 @@ window.NIDRAGUARD_DATA = {
     ],
     team: {
       teamName: 'For Nidra',
-      members: 'Miss Pattinee Suphabancherd',
+      members: 'Miss Pattinee Suphabancherd, Mister Nattapat Tungwongcharoen',
       institution: 'Chulalongkorn University',
       competitionNote: 'เอกสารประกอบการนำเสนอผลงานนวัตกรรมเพื่อสังคมผู้สูงอายุ',
     },
