@@ -182,14 +182,14 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: 12px;
-      background: #fff;
-      border: 1px solid var(--border);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--ink-2);
       text-align: left;
       line-height: 1.3;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      box-shadow: none;
     }
     .badge-pill:nth-child(4),
     .badge-pill:nth-child(5) {
@@ -221,7 +221,7 @@
       cursor: pointer;
       transition: transform 0.15s, background 0.15s, border-color 0.15s;
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.97); }
     .btn--primary {
       background: var(--blue);
       color: #fff;
@@ -231,7 +231,8 @@
     .btn--outline {
       background: #fff;
       color: var(--ink);
-      border-color: var(--border);
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
     .btn--outline:hover { border-color: var(--blue); color: var(--blue); }
 
@@ -672,21 +673,41 @@
 
     .part-inspector-layout {
       display: grid;
-      grid-template-columns: 42px minmax(0, 1fr);
+      grid-template-columns: 46px minmax(0, 1fr);
       gap: 10px;
       align-items: start;
+    }
+    .part-rail-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .part-rail-hint {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 2px 4px;
+      text-align: center;
+      line-height: 1.2;
+      white-space: nowrap;
     }
     .part-num-rail {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      width: 100%;
+      align-items: center;
     }
     .part-list-btn {
       width: 42px;
       height: 42px;
       padding: 0;
       border-radius: 12px;
-      border: 1px solid var(--border);
+      border: 1.5px solid #cbd5e1;
       background: #fff;
       font-family: 'Inter', sans-serif;
       font-size: 0.92rem;
@@ -695,7 +716,11 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: all 0.15s;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+      transition: transform 0.12s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .part-list-btn:active {
+      transform: scale(0.95);
     }
     .part-list-btn:hover {
       border-color: var(--blue);
@@ -705,31 +730,49 @@
       background: var(--blue);
       border-color: var(--blue);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
     }
 
     /* ---------- Solution 2.3: LINE OA + Doctor-Ready Report Side-by-Side ---------- */
+    .alert-switch-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+    .tap-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
     .alert-switch {
       display: inline-flex;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
     }
     .alert-btn {
-      border: 0;
-      background: transparent;
-      padding: 6px 12px;
-      border-radius: 8px;
+      border: 1px solid #dbeafe;
+      background: #fff;
+      padding: 7px 13px;
+      border-radius: 9px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink-2);
       cursor: pointer;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      transition: transform 0.12s, background 0.15s, color 0.15s, border-color 0.15s;
     }
+    .alert-btn:active { transform: scale(0.96); }
+    .alert-btn:hover { border-color: var(--blue); color: var(--blue); }
     .alert-btn.is-active {
       background: var(--blue);
+      border-color: var(--blue);
       color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
     }
 
     .software-pair {
@@ -779,18 +822,25 @@
     }
     .line-name { font-size: 0.8rem; font-weight: 700; }
     .line-sub { font-size: 0.66rem; color: #cbd5e1; }
-    .line-tab-btns { display: flex; gap: 4px; }
+    .line-tab-btns { display: flex; gap: 5px; }
     .line-tab-btn {
-      border: 0;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 0.68rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
       cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
     }
-    .line-tab-btn.is-active { background: rgba(255, 255, 255, 0.22); color: #fff; }
+    .line-tab-btn:active { transform: scale(0.95); }
+    .line-tab-btn.is-active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.38);
+    }
 
     .phone-body { padding: 12px; flex: 1; }
     .phone-time {
@@ -832,15 +882,26 @@
     .line-metric-row strong { color: var(--ink); text-align: right; }
     .line-card-actions { display: grid; gap: 6px; margin-top: 10px; }
     .line-btn {
-      border: 0;
+      border: 1px solid transparent;
       border-radius: 10px;
       padding: 8px 10px;
       font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
     }
-    .line-btn--primary { background: var(--blue); color: #fff; }
-    .line-btn--secondary { background: #f1f5f9; color: var(--ink-2); }
+    .line-btn:active { transform: scale(0.97); }
+    .line-btn--primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+    }
+    .line-btn--secondary {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: var(--ink-2);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
 
     .liff-view { background: #f8fafc; padding: 12px; flex: 1; }
     .liff-top {
@@ -1078,20 +1139,23 @@
     .tl-head-content { min-width: 0; flex: 1; }
     .tl-chevron {
       flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--bg-soft);
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
       color: var(--blue);
       font-size: 1.1rem;
       font-weight: 700;
       display: grid;
       place-items: center;
-      transition: transform 0.2s, background 0.15s;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08);
+      transition: transform 0.2s, background 0.15s, border-color 0.15s;
     }
     .tl-item.is-open .tl-chevron {
       transform: rotate(180deg);
-      background: var(--bg-tint);
+      background: #dbeafe;
+      border-color: #93c5fd;
     }
     .tl-panel {
       display: none;
@@ -1250,18 +1314,21 @@
       font-weight: 600;
     }
     .budget-acc-chevron {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--bg-soft);
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
       color: var(--blue);
       display: grid;
       place-items: center;
-      transition: transform 0.2s, background 0.15s;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08);
+      transition: transform 0.2s, background 0.15s, border-color 0.15s;
     }
     .budget-acc-item.is-open .budget-acc-chevron {
       transform: rotate(180deg);
-      background: var(--bg-tint);
+      background: #dbeafe;
+      border-color: #93c5fd;
     }
     .budget-acc-panel {
       display: none;
@@ -1418,18 +1485,22 @@
     .qa-question { font-size: 0.96rem; font-weight: 700; color: var(--ink); }
     .qa-chevron {
       flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--bg-soft);
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
       color: var(--blue);
-      font-size: 1.15rem;
-      font-weight: 700;
       display: grid;
       place-items: center;
-      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08);
+      transition: transform 0.2s, background 0.15s, border-color 0.15s;
     }
-    .qa-item.is-open .qa-chevron { transform: rotate(45deg); background: var(--bg-tint); }
+    .qa-item.is-open .qa-chevron {
+      transform: rotate(180deg);
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
     .qa-panel {
       display: none;
       padding: 0 20px 18px 58px;
@@ -1522,9 +1593,10 @@
       .feature-list--grid,
       .impact-grid { grid-template-columns: 1fr; }
       .part-inspector-layout {
-        grid-template-columns: 38px minmax(0, 1fr);
+        grid-template-columns: 44px minmax(0, 1fr);
         gap: 8px;
       }
+      .alert-switch-wrap { align-items: flex-start; }
       .part-list-btn {
         width: 38px;
         height: 38px;
@@ -1642,7 +1714,10 @@
           </div>
 
           <div class="part-inspector-layout">
-            <div id="part-quick-list" class="part-num-rail" role="tablist" aria-label="เลือกชิ้นส่วน 1-7"></div>
+            <div class="part-rail-col">
+              <div class="part-rail-hint">แตะ 1–7</div>
+              <div id="part-quick-list" class="part-num-rail" role="tablist" aria-label="เลือกชิ้นส่วน 1-7"></div>
+            </div>
             <div id="part-detail-card" class="part-detail-card"></div>
           </div>
         </div>
@@ -1661,10 +1736,13 @@
             </p>
           </div>
 
-          <div class="alert-switch" role="group" aria-label="สลับระดับการแจ้งเตือน LINE">
-            <button type="button" class="alert-btn" data-alert="green">🟢 ปกติ</button>
-            <button type="button" class="alert-btn is-active" data-alert="amber">🟡 เฝ้าระวัง</button>
-            <button type="button" class="alert-btn" data-alert="red">🔴 ฉุกเฉิน</button>
+          <div class="alert-switch-wrap">
+            <span class="tap-hint">👆 ลองกดสลับดูได้</span>
+            <div class="alert-switch" role="group" aria-label="สลับระดับการแจ้งเตือน LINE">
+              <button type="button" class="alert-btn" data-alert="green">🟢 ปกติ</button>
+              <button type="button" class="alert-btn is-active" data-alert="amber">🟡 เฝ้าระวัง</button>
+              <button type="button" class="alert-btn" data-alert="red">🔴 ฉุกเฉิน</button>
+            </div>
           </div>
         </div>
 
