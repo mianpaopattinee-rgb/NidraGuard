@@ -1287,15 +1287,36 @@
 
     .roadmap-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
     }
     .roadmap-card {
       background: #fff;
       border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .roadmap-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .roadmap-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 1px solid #bfdbfe;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
     }
     .roadmap-phase {
       display: inline-block;
@@ -1305,7 +1326,16 @@
       background: var(--bg-tint);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 0;
+    }
+    .roadmap-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+    }
+    .roadmap-arrow svg {
+      transition: transform 0.2s;
     }
     .roadmap-title { margin: 0 0 10px; font-size: 1rem; font-weight: 700; }
     .roadmap-list {
@@ -1415,6 +1445,8 @@
       .budget-visual-grid { grid-template-columns: 1fr; }
       .stats-grid,
       .roadmap-grid { grid-template-columns: 1fr; }
+      .roadmap-arrow { padding: 4px 0; }
+      .roadmap-arrow svg { transform: rotate(90deg); }
       .impact-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
